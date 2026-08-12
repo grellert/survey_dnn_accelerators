@@ -28,9 +28,10 @@ See [WORKS.md](WORKS.md) for the complete chronological list of works included i
 
 ## Contributors
 
-- Prof. André Reis
-- José Américo Lacerda Félix
-- Lorenzo Picinin
+- Prof. André Reis (PGMICRO/UFRGS)
+- Prof. Mateus Grellert (PGMICRO/UFRGS)
+- José Américo Lacerda Félix (PGMICRO/UFRGS)
+- Lorenzo Picinin (PGMICRO/UFRGS)
 
 ## Citation
 
