@@ -22,7 +22,7 @@ See [WORKS.md](WORKS.md) for the complete chronological list of works included i
 ## Repository contents
 
 - `WORKS.md` — chronological bibliography of surveyed works
-- Interactive timeline — visualization of the works and selected architectural relationships *(publication link to be added)*
+- `docs/` — GitHub Pages website with the interactive architecture timeline
 
 ## Contributors
 
@@ -40,4 +40,3 @@ Citation information for the completed survey will be added after publication. U
 The survey text, original tables, and original figures may be licensed separately from the software used for interactive visualizations. The bibliographic records and research papers referenced here remain subject to their original terms.
 
 A repository license does not grant permission to redistribute third-party publications. Consult each publisher or paper license before sharing a PDF outside uses permitted by applicable law.
-
