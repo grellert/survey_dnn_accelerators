@@ -22,8 +22,6 @@ See [WORKS.md](WORKS.md) for the complete chronological list of works included i
 ## Repository contents
 
 - `WORKS.md` — chronological bibliography of surveyed works
-- `lista final 92 artigos.csv` — source bibliographic dataset
-- PDF files — local research references; their copyrights remain with their respective authors and publishers
 - Interactive timeline — visualization of the works and selected architectural relationships *(publication link to be added)*
 
 ## Contributors
