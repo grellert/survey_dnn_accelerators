@@ -2,7 +2,18 @@
   const timeline = document.getElementById('timeline');
   const svg = document.getElementById('connections');
   const details = document.getElementById('details');
+  const hoverTip = document.getElementById('hover-tip');
   const papers = window.WORKS.map((paper, id) => ({ ...paper, id }));
+
+  const techniqueMeta = [
+    ['Dataflow & reuse', 'filled', 't1'], ['Sparsity & skipping', 'filled', 't2'],
+    ['Compression & factorization', 'filled', 't3'], ['Precision & quantization', 'filled', 't4'],
+    ['Memory & locality', 'filled', 't5'], ['Scale & parallelism', 'hollow', 't1'],
+    ['Reconfigurability', 'hollow', 't2'], ['Training & adaptation', 'hollow', 't3'],
+    ['Specialized workload', 'hollow', 't4'], ['HW/SW co-design', 'hollow', 't5']
+  ];
+  const techniqueStyle = new Map(techniqueMeta.map(([name, fill, color]) => [name, { fill, color }]));
+  document.getElementById('technique-legend').innerHTML = techniqueMeta.map(([name, fill, color]) => `<span><i class="tech-dot ${fill} ${color}"></i>${name}</span>`).join('');
 
   const edgePattern = /mobile|edge|embedded|iot|sensor|vision|acoustic|wearable|hearing|segmentation|human activity|always-on|ultra-low|low-power|tinyvers|srnpu|ecnn|hmd|autonomous vehicle/i;
   const category = paper => edgePattern.test(`${paper.label} ${paper.title}`) ? 'edge' : 'hpc';
@@ -40,9 +51,13 @@
       button.id = `paper-${paper.id}`;
       button.setAttribute('aria-pressed', 'false');
       button.style.setProperty('--category', `var(--${kind})`);
-      button.innerHTML = `<strong>${paper.label}</strong><small>${paper.firstAuthor}, et al.</small>`;
+      const dots = (paper.techniques || []).map(name => techniqueDot(name)).join('');
+      button.innerHTML = `<strong>${paper.label}</strong><small>${paper.firstAuthor}, et al.</small><span class="tech-dots">${dots}</span>`;
       button.addEventListener('click', () => selectPaper(paper));
-      button.addEventListener('mouseenter', () => selectPaper(paper, false));
+      button.addEventListener('mouseenter', event => showHover(paper, event));
+      button.addEventListener('mousemove', moveHover);
+      button.addEventListener('mouseleave', hideHover);
+      button.addEventListener('focus', () => selectPaper(paper, false));
       column.appendChild(button);
     });
     timeline.appendChild(column);
@@ -56,8 +71,32 @@
     const relations = lineages.filter(item => item.from === paper || item.to === paper).map(item => item.note);
     const doi = paper.doi ? `<a class="doi" href="https://doi.org/${paper.doi}" target="_blank" rel="noopener">Open DOI record ↗</a>` : '';
     details.className = `details ${category(paper)}`;
-    details.innerHTML = `<h3>${paper.firstAuthor}, et al. (${paper.year})</h3><p>${paper.title}</p><p class="meta">${paper.venue || 'Venue not recorded in the source dataset'}</p>${doi}${relations.length ? `<ul class="relations">${relations.map(note => `<li>${note}</li>`).join('')}</ul>` : ''}`;
+    const techniques = (paper.techniques || []).map(name => `<span>${techniqueDot(name)}${name}</span>`).join('');
+    details.innerHTML = `<h3>${paper.firstAuthor}, et al. (${paper.year})</h3><p>${paper.title}</p><p class="meta">${paper.venue || 'Venue not recorded in the source dataset'}</p>${doi}<div class="detail-techniques">${techniques}</div>${relations.length ? `<ul class="relations">${relations.map(note => `<li>${note}</li>`).join('')}</ul>` : ''}`;
   }
+
+  function techniqueDot(name) {
+    const style = techniqueStyle.get(name) || { fill: 'filled', color: 't1' };
+    return `<i class="tech-dot ${style.fill} ${style.color}" aria-hidden="true"></i>`;
+  }
+
+  function showHover(paper, event) {
+    const relations = lineages.filter(item => item.from === paper || item.to === paper).map(item => item.note);
+    hoverTip.innerHTML = `<strong>${paper.firstAuthor}, et al. (${paper.year})</strong><p>${paper.title}</p><p class="meta">${paper.venue || 'Venue not recorded'}</p><p class="tip-techniques">Techniques: ${(paper.techniques || []).join('; ')}</p>${relations.length ? `<p class="meta">${relations.join('<br>')}</p>` : ''}`;
+    hoverTip.hidden = false;
+    moveHover(event);
+  }
+
+  function moveHover(event) {
+    if (hoverTip.hidden) return;
+    const gap = 14;
+    const width = hoverTip.offsetWidth;
+    const height = hoverTip.offsetHeight;
+    hoverTip.style.left = `${Math.max(8, Math.min(window.innerWidth - width - 8, event.clientX + gap))}px`;
+    hoverTip.style.top = `${Math.max(8, Math.min(window.innerHeight - height - 8, event.clientY + gap))}px`;
+  }
+
+  function hideHover() { hoverTip.hidden = true; }
 
   function drawConnections() {
     svg.querySelectorAll('.edge').forEach(node => node.remove());
@@ -89,4 +128,3 @@
   new ResizeObserver(drawConnections).observe(timeline);
   requestAnimationFrame(drawConnections);
 })();
-

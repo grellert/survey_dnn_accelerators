@@ -35,6 +35,8 @@
         </div>
       </div>
 
+      <div id="technique-legend" class="technique-legend" aria-label="Technique colors and marker styles"></div>
+
       <div class="timeline-scroll" tabindex="0" aria-label="Scrollable timeline from 2014 to 2024">
         <div id="timeline" class="timeline">
           <svg id="connections" aria-hidden="true">
@@ -50,6 +52,26 @@
       <aside id="details" class="details" aria-live="polite">
         <p class="details-placeholder">Select a work to view its full title, venue, DOI, and architectural relationships.</p>
       </aside>
+      <div id="hover-tip" class="hover-tip" role="tooltip" hidden></div>
+    </section>
+
+    <section class="technique-guide" aria-labelledby="technique-heading">
+      <div class="guide-heading">
+        <h2 id="technique-heading">Technique categories</h2>
+        <p>The circles in each work’s lower-right corner identify up to three of its strongest architectural themes.</p>
+      </div>
+      <dl class="technique-definitions">
+        <div><dt><i class="tech-dot filled t1"></i>Dataflow &amp; reuse</dt><dd>Organizes operand movement and stationary data to reuse weights, activations, or partial sums.</dd></div>
+        <div><dt><i class="tech-dot filled t2"></i>Sparsity &amp; skipping</dt><dd>Avoids operations involving zeros, pruned values, or dynamically unimportant activations and channels.</dd></div>
+        <div><dt><i class="tech-dot filled t3"></i>Compression &amp; factorization</dt><dd>Reduces model or feature representation through structured matrices, tensor decomposition, low rank, or compression.</dd></div>
+        <div><dt><i class="tech-dot filled t4"></i>Precision &amp; quantization</dt><dd>Uses reduced, mixed, variable, or specialized numerical formats such as binary, INT4, FP8, and bit-serial arithmetic.</dd></div>
+        <div><dt><i class="tech-dot filled t5"></i>Memory &amp; locality</dt><dd>Reduces data movement through on-chip storage, banking, embedded memory, near-sensor placement, or locality-aware mapping.</dd></div>
+        <div><dt><i class="tech-dot hollow t1"></i>Scale &amp; parallelism</dt><dd>Distributes work across processing elements, arrays, cores, chips, chiplets, or multi-chip modules.</dd></div>
+        <div><dt><i class="tech-dot hollow t2"></i>Reconfigurability</dt><dd>Adapts hardware resources, interconnects, datapaths, or execution modes to different layers and models.</dd></div>
+        <div><dt><i class="tech-dot hollow t3"></i>Training &amp; adaptation</dt><dd>Supports training or runtime adaptation such as on-device quantization, clocking, voltage, or error tolerance.</dd></div>
+        <div><dt><i class="tech-dot hollow t4"></i>Specialized workload</dt><dd>Targets a model family or application such as transformers, vision, audio, point clouds, wearables, or autonomous systems.</dd></div>
+        <div><dt><i class="tech-dot hollow t5"></i>HW/SW co-design</dt><dd>Coordinates the accelerator with its ISA, compiler, scheduling software, or workload-aware controls.</dd></div>
+      </dl>
     </section>
 
     <section id="about" class="context" aria-labelledby="context-heading">
@@ -66,4 +88,3 @@
   <script src="timeline.js"></script>
 </body>
 </html>
-
