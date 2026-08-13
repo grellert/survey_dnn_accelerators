@@ -20,7 +20,7 @@
   const years = [...new Set(papers.map(paper => paper.year))].sort();
 
   const lineageSpecs = [
-    ['Cambricon ISA', 'Cambricon-X', 'Cambricon family: general ISA → sparse specialization', 'direct', true],
+    ['Cambricon ISA', 'Cambricon-X', 'Cambricon family: general ISA → sparse specialization', 'direct', 'right-right'],
     ['Cambricon-X', 'Cambricon-S', 'Cambricon family: sparse support → software/hardware handling of irregularity', 'direct'],
     ['Cambricon-S', 'Cambricon-Q', 'Cambricon family: inference and sparsity broaden toward efficient training', 'continuation'],
     ['Eyeriss', 'Eyeriss v2', 'Direct successor: row-stationary CNN accelerator → flexible network and compressed sparse execution', 'direct'],
@@ -37,7 +37,12 @@
   ];
 
   const find = label => papers.find(paper => paper.label === label);
-  const lineages = lineageSpecs.map(([from, to, note, type, sameRight]) => ({ from: find(from), to: find(to), note, type, sameRight })).filter(item => item.from && item.to);
+  const lineages = lineageSpecs.map(([from, to, note, type, routeOverride]) => {
+    const source = find(from);
+    const target = find(to);
+    const route = routeOverride || (source && target && source.year === target.year ? 'left-left' : 'right-left');
+    return { from: source, to: target, note, type, route };
+  }).filter(item => item.from && item.to);
 
   years.forEach(year => {
     const column = document.createElement('section');
@@ -106,13 +111,16 @@
     lineages.forEach(item => {
       const a = document.getElementById(`paper-${item.from.id}`).getBoundingClientRect();
       const b = document.getElementById(`paper-${item.to.id}`).getBoundingClientRect();
-      const x1 = a.right - canvasRect.left;
+      const x1 = (item.route === 'left-left' ? a.left : a.right) - canvasRect.left;
       const y1 = a.top - canvasRect.top + a.height / 2;
-      const x2 = (item.sameRight ? b.right : b.left) - canvasRect.left;
+      const x2 = (item.route === 'right-right' ? b.right : b.left) - canvasRect.left;
       const y2 = b.top - canvasRect.top + b.height / 2;
       let d;
-      if (item.sameRight) {
+      if (item.route === 'right-right') {
         const bend = Math.max(x1, x2) + 28;
+        d = `M${x1},${y1} C${bend},${y1} ${bend},${y2} ${x2},${y2}`;
+      } else if (item.route === 'left-left') {
+        const bend = Math.min(x1, x2) - 28;
         d = `M${x1},${y1} C${bend},${y1} ${bend},${y2} ${x2},${y2}`;
       } else {
         const bend = Math.max(24, (x2 - x1) * .45);
