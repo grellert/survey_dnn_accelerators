@@ -1,7 +1,6 @@
 (() => {
   const timeline = document.getElementById('timeline');
   const svg = document.getElementById('connections');
-  const details = document.getElementById('details');
   const hoverTip = document.getElementById('hover-tip');
   const papers = window.WORKS.map((paper, id) => ({ ...paper, id }));
 
@@ -51,35 +50,23 @@
     column.innerHTML = `<h3>${year}</h3>`;
     papers.filter(paper => paper.year === year).sort((a, b) => category(a).localeCompare(category(b))).forEach(paper => {
       const kind = category(paper);
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'paper';
-      button.id = `paper-${paper.id}`;
-      button.setAttribute('aria-pressed', 'false');
-      button.style.setProperty('--category', `var(--${kind})`);
+      const card = document.createElement('a');
+      card.className = 'paper';
+      card.id = `paper-${paper.id}`;
+      card.href = `https://doi.org/${paper.doi}`;
+      card.target = '_blank';
+      card.rel = 'noopener noreferrer';
+      card.setAttribute('aria-label', `Open DOI record for ${paper.title} in a new tab`);
+      card.style.setProperty('--category', `var(--${kind})`);
       const dots = (paper.techniques || []).map(name => techniqueDot(name)).join('');
-      button.innerHTML = `<strong>${paper.label}</strong><small>${paper.firstAuthor}, et al.</small><span class="tech-dots">${dots}</span>`;
-      button.addEventListener('click', () => selectPaper(paper));
-      button.addEventListener('mouseenter', event => showHover(paper, event));
-      button.addEventListener('mousemove', moveHover);
-      button.addEventListener('mouseleave', hideHover);
-      button.addEventListener('focus', () => selectPaper(paper, false));
-      column.appendChild(button);
+      card.innerHTML = `<strong>${paper.label}</strong><small>${paper.firstAuthor}, et al.</small><span class="tech-dots">${dots}</span>`;
+      card.addEventListener('mouseenter', event => showHover(paper, event));
+      card.addEventListener('mousemove', moveHover);
+      card.addEventListener('mouseleave', hideHover);
+      column.appendChild(card);
     });
     timeline.appendChild(column);
   });
-
-  function selectPaper(paper, persist = true) {
-    if (persist) {
-      document.querySelectorAll('.paper').forEach(button => button.setAttribute('aria-pressed', 'false'));
-      document.getElementById(`paper-${paper.id}`).setAttribute('aria-pressed', 'true');
-    }
-    const relations = lineages.filter(item => item.from === paper || item.to === paper).map(item => item.note);
-    const doi = paper.doi ? `<a class="doi" href="https://doi.org/${paper.doi}" target="_blank" rel="noopener">Open DOI record ↗</a>` : '';
-    details.className = `details ${category(paper)}`;
-    const techniques = (paper.techniques || []).map(name => `<span>${techniqueDot(name)}${name}</span>`).join('');
-    details.innerHTML = `<h3>${paper.firstAuthor}, et al. (${paper.year})</h3><p>${paper.title}</p><p class="meta">${paper.venue || 'Venue not recorded in the source dataset'}</p>${doi}<div class="detail-techniques">${techniques}</div>${relations.length ? `<ul class="relations">${relations.map(note => `<li>${note}</li>`).join('')}</ul>` : ''}`;
-  }
 
   function techniqueDot(name) {
     const style = techniqueStyle.get(name) || { fill: 'filled', color: 't1' };

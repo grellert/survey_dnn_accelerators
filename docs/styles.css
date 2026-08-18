@@ -50,8 +50,8 @@ h2 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
 .timeline { position: relative; display: grid; grid-template-columns: repeat(var(--year-count, 13), 220px); gap: 14px; width: max-content; min-width: 100%; min-height: 650px; padding: 42px 18px 22px; }
 .year { position: relative; z-index: 2; min-height: 580px; padding-left: 10px; border-left: 1px solid var(--border); }
 .year h3 { position: sticky; top: 0; z-index: 5; margin: -34px 0 10px -11px; padding: 6px 10px; background: var(--surface-soft); border-bottom: 1px solid var(--border); font-size: 14px; }
-.paper { position: relative; width: 100%; min-height: 48px; margin: 0 0 6px; padding: 7px 52px 8px 10px; border: 1px solid var(--border); border-left: 4px solid var(--category); border-radius: 5px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
-.paper:hover, .paper[aria-pressed="true"] { z-index: 6; outline: 2px solid color-mix(in srgb, var(--category) 65%, transparent); }
+.paper { position: relative; display: block; width: 100%; min-height: 48px; margin: 0 0 6px; padding: 7px 52px 8px 10px; border: 1px solid var(--border); border-left: 4px solid var(--category); border-radius: 5px; background: var(--surface); color: var(--text); text-align: left; text-decoration: none; cursor: pointer; }
+.paper:hover, .paper:focus-visible { z-index: 6; color: var(--text); outline: 2px solid color-mix(in srgb, var(--category) 65%, transparent); }
 .paper strong { display: block; overflow: hidden; font-size: 12px; text-overflow: ellipsis; white-space: nowrap; }
 .paper small { color: var(--muted); font-size: 11px; }
 .tech-dots { position: absolute; right: 7px; bottom: 7px; display: flex; gap: 4px; align-items: center; }
