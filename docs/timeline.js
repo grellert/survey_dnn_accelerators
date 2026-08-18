@@ -18,6 +18,7 @@
   const edgePattern = /mobile|edge|embedded|iot|sensor|vision|acoustic|wearable|hearing|segmentation|human activity|always-on|ultra-low|low-power|tinyvers|srnpu|ecnn|hmd|autonomous vehicle/i;
   const category = paper => edgePattern.test(`${paper.label} ${paper.title}`) ? 'edge' : 'hpc';
   const years = [...new Set(papers.map(paper => paper.year))].sort();
+  timeline.style.setProperty('--year-count', years.length);
 
   const lineageSpecs = [
     ['Cambricon ISA', 'Cambricon-X', 'Cambricon family: general ISA → sparse specialization', 'direct', 'right-right'],

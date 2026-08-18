@@ -1,6 +1,6 @@
 # Survey of Deep Neural Network Accelerators
 
-This repository supports a comprehensive survey of deep neural network (DNN) accelerator architectures published between 2014 and 2024. The study examines how accelerator designs have evolved across high-performance and scalable systems, edge and embedded platforms, and emerging workloads.
+This repository supports a comprehensive survey of deep neural network (DNN) accelerator architectures published between 2014 and 2026. The study examines how accelerator designs have evolved across high-performance and scalable systems, edge and embedded platforms, and emerging workloads.
 
 The survey covers architectural approaches to computation, memory organization, dataflow, sparsity, numerical precision and quantization, energy efficiency, scalability, training, and inference. It also traces direct design lineages and related research directions, including architecture families such as Cambricon, Eyeriss, BitBlade, and Simba.
 
@@ -17,7 +17,7 @@ The surveyed works include:
 - CNN, RNN, transformer, and DNN-training accelerators
 - Application-specific designs for vision, audio, autonomous systems, and wearable devices
 
-See [WORKS.md](WORKS.md) for the complete chronological list of works included in the survey. Each entry identifies the first author, publication year, title, and DOI when available.
+See [WORKS.md](WORKS.md) for the complete chronological list of 119 works included in the survey. Each entry gives the authors (up to five, then “et al.”), publication year, title, venue, and DOI when available.
 
 ## Repository contents
 

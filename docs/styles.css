@@ -47,7 +47,7 @@ h2 { margin: 0; font-size: 23px; letter-spacing: -.02em; }
 
 .timeline-scroll { overflow: auto; max-height: 720px; border-block: 1px solid var(--border); background: var(--surface-soft); scrollbar-color: var(--muted) transparent; }
 .timeline-scroll:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
-.timeline { position: relative; display: grid; grid-template-columns: repeat(11, 220px); gap: 14px; min-width: 2560px; min-height: 650px; padding: 42px 18px 22px; }
+.timeline { position: relative; display: grid; grid-template-columns: repeat(var(--year-count, 13), 220px); gap: 14px; width: max-content; min-width: 100%; min-height: 650px; padding: 42px 18px 22px; }
 .year { position: relative; z-index: 2; min-height: 580px; padding-left: 10px; border-left: 1px solid var(--border); }
 .year h3 { position: sticky; top: 0; z-index: 5; margin: -34px 0 10px -11px; padding: 6px 10px; background: var(--surface-soft); border-bottom: 1px solid var(--border); font-size: 14px; }
 .paper { position: relative; width: 100%; min-height: 48px; margin: 0 0 6px; padding: 7px 52px 8px 10px; border: 1px solid var(--border); border-left: 4px solid var(--category); border-radius: 5px; background: var(--surface); color: var(--text); text-align: left; cursor: pointer; }
@@ -96,7 +96,7 @@ footer p { margin: 0; }
   .site-header, .section-heading, footer { align-items: flex-start; flex-direction: column; }
   .site-header { padding-top: 34px; }
   .legend { justify-content: flex-start; }
-  .timeline { grid-template-columns: repeat(11, 190px); min-width: 2230px; }
+  .timeline { grid-template-columns: repeat(var(--year-count, 13), 190px); }
   .timeline-scroll { max-height: 620px; }
   .technique-definitions { grid-template-columns: 1fr; }
   .bibliography-year { grid-template-columns: 1fr; gap: 8px; }

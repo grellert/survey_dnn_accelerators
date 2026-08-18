@@ -21,7 +21,9 @@ window.WORKS = [
     "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
     "doi": "10.1109/JSSC.2014.2352303",
     "techniques": [
-      "Scale & parallelism"
+      "Scale & parallelism",
+      "Memory & locality",
+      "Reconfigurability"
     ]
   },
   {
@@ -264,8 +266,8 @@ window.WORKS = [
     "doi": "10.1145/3079856.3080244",
     "techniques": [
       "Scale & parallelism",
-      "Specialized workload",
-      "Precision & quantization"
+      "Memory & locality",
+      "Specialized workload"
     ]
   },
   {
@@ -361,7 +363,8 @@ window.WORKS = [
     "doi": "10.1109/ISCA.2018.00016",
     "techniques": [
       "Dataflow & reuse",
-      "Specialized workload"
+      "Specialized workload",
+      "Memory & locality"
     ]
   },
   {
@@ -388,8 +391,8 @@ window.WORKS = [
     "doi": "10.1109/JSSC.2017.2764045",
     "techniques": [
       "Scale & parallelism",
-      "Reconfigurability",
-      "HW/SW co-design"
+      "Memory & locality",
+      "Reconfigurability"
     ]
   },
   {
@@ -429,8 +432,8 @@ window.WORKS = [
     "doi": "10.1109/TCSI.2018.2840092",
     "techniques": [
       "Dataflow & reuse",
-      "Scale & parallelism",
-      "Precision & quantization"
+      "Memory & locality",
+      "Scale & parallelism"
     ]
   },
   {
@@ -701,7 +704,7 @@ window.WORKS = [
     "techniques": [
       "Compression & factorization",
       "Training & adaptation",
-      "Scale & parallelism"
+      "Memory & locality"
     ]
   },
   {
@@ -810,6 +813,7 @@ window.WORKS = [
     "venue": "2020 53RD ANNUAL IEEE/ACM INTERNATIONAL SYMPOSIUM ON MICROARCHITECTURE (MICRO 2020)",
     "doi": "10.1109/MICRO50266.2020.00066",
     "techniques": [
+      "Memory & locality",
       "HW/SW co-design"
     ]
   },
@@ -1181,8 +1185,8 @@ window.WORKS = [
     "doi": "10.1145/3579371.3589057",
     "techniques": [
       "Specialized workload",
-      "Precision & quantization",
-      "HW/SW co-design"
+      "HW/SW co-design",
+      "Precision & quantization"
     ]
   },
   {
@@ -1195,8 +1199,8 @@ window.WORKS = [
     "doi": "10.1145/3579371.3589038",
     "techniques": [
       "Sparsity & skipping",
-      "Precision & quantization",
-      "Specialized workload"
+      "Specialized workload",
+      "Precision & quantization"
     ]
   },
   {
@@ -1224,7 +1228,7 @@ window.WORKS = [
     "techniques": [
       "Specialized workload",
       "Reconfigurability",
-      "Scale & parallelism"
+      "Memory & locality"
     ]
   },
   {
@@ -1238,7 +1242,399 @@ window.WORKS = [
     "techniques": [
       "Specialized workload",
       "Dataflow & reuse",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Wang",
+    "displayAuthors": "Wang, Gang; Cai, Siqi; Li, Wenjie; Lyu, Dongxu; He, Guanghui",
+    "label": "BSViT",
+    "title": "BSViT: A Bit-Serial Vision Transformer Accelerator Exploiting Dynamic Patch and Weight Bit-Group Quantization",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2024.3426653",
+    "techniques": [
+      "Precision & quantization",
+      "Specialized workload",
+      "Training & adaptation"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Wang",
+    "displayAuthors": "Wang, Chengxuan; Wang, Zongsheng; Li, Shuaiting; Zhang, Yuanming; Shen, Haibin; et al",
+    "label": "EWS",
+    "title": "EWS: An Energy-Efficient CNN Accelerator With Enhanced Weight Stationary Dataflow",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS II-EXPRESS BRIEFS",
+    "doi": "10.1109/TCSII.2024.3359511",
+    "techniques": [
+      "Dataflow & reuse",
+      "Scale & parallelism",
+      "Memory & locality"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Sundaram",
+    "displayAuthors": "Sundaram, Sadhana Shanmuga; Khodke, Yugandhar; Li, Yidong; Jang, Sung-Joon; Lee, Sang-Seol; et al",
+    "label": "FreFlex",
+    "title": "FreFlex: A High-Performance Processor for Convolution and Attention Computations via Sparsity-Adaptive Dynamic Frequency Boosting",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2023.3341348",
+    "techniques": [
+      "Sparsity & skipping",
+      "Specialized workload",
+      "Training & adaptation"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Liu",
+    "displayAuthors": "Liu, Bo; Huang, Xinxiang; Zhang, Yang; Yang, Guang; Yan, Han; et al",
+    "label": "Layer-Wise Mixed-Modes CNN Processing Architecture…",
+    "title": "Layer-Wise Mixed-Modes CNN Processing Architecture With Double-Stationary Dataflow and Dimension-Reshape Strategy",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2024.3434706",
+    "techniques": [
+      "Dataflow & reuse",
+      "Reconfigurability",
+      "Precision & quantization"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Qin",
+    "displayAuthors": "Qin, Yubin; Wang, Yang; Zhao, Zhiren; Yang, Xiaolong; Zhou, Yang; et al",
+    "label": "MECLA",
+    "title": "MECLA: Memory-Compute-Efficient LLM Accelerator with Scaling Sub-matrix Partition",
+    "venue": "2024 ACM/IEEE 51ST ANNUAL INTERNATIONAL SYMPOSIUM ON COMPUTER ARCHITECTURE, ISCA 2024",
+    "doi": "10.1109/ISCA59077.2024.00079",
+    "techniques": [
+      "Specialized workload",
+      "Memory & locality",
+      "Compression & factorization"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Conti",
+    "displayAuthors": "Conti, Francesco; Paulin, Gianna; Garofalo, Angelo; Rossi, Davide; Di Mauro, Alfio; et al",
+    "label": "Marsellus",
+    "title": "Marsellus: A Heterogeneous RISC-V AI-IoT End-Node SoC With 2-8 b DNN Acceleration and 30%-Boost Adaptive Body Biasing",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2023.3318301",
+    "techniques": [
+      "Training & adaptation",
+      "Precision & quantization",
       "Reconfigurability"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Shi",
+    "displayAuthors": "Shi, Huihong; Cheng, Xin; Mao, Wendong; Wang, Zhongfeng",
+    "label": "P2 -ViT",
+    "title": "P2 -ViT: Power-of-Two Post-Training Quantization and Acceleration for Fully Quantized Vision Transformer",
+    "venue": "IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS",
+    "doi": "10.1109/TVLSI.2024.3422684",
+    "techniques": [
+      "Precision & quantization",
+      "Specialized workload",
+      "Training & adaptation"
+    ]
+  },
+  {
+    "year": 2024,
+    "firstAuthor": "Yang",
+    "displayAuthors": "Yang, Yifan; Emer, Joel S.; Sanchez, Daniel",
+    "label": "Trapezoid",
+    "title": "Trapezoid: A Versatile Accelerator for Dense and Sparse Matrix Multiplications",
+    "venue": "2024 ACM/IEEE 51ST ANNUAL INTERNATIONAL SYMPOSIUM ON COMPUTER ARCHITECTURE, ISCA 2024",
+    "doi": "10.1109/ISCA59077.2024.00072",
+    "techniques": [
+      "Sparsity & skipping",
+      "Dataflow & reuse",
+      "Reconfigurability"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Belano",
+    "displayAuthors": "Belano, Andrea; Tortorella, Yvan; Garofalo, Angelo; Benini, Luca; Rossi, Davide; et al",
+    "label": "Flexible Template for Edge Generative…",
+    "title": "A Flexible Template for Edge Generative AI With High-Accuracy Accelerated Softmax and GELU",
+    "venue": "IEEE JOURNAL ON EMERGING AND SELECTED TOPICS IN CIRCUITS AND SYSTEMS",
+    "doi": "10.1109/JETCAS.2025.3562734",
+    "techniques": [
+      "Specialized workload",
+      "Reconfigurability",
+      "Training & adaptation"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Zhang",
+    "displayAuthors": "Zhang, Siyu; Dong, Qiwei; Mao, Wendong; Wang, Zhongfeng",
+    "label": "Unified Accelerator for All-in-One Image…",
+    "title": "A Unified Accelerator for All-in-One Image Restoration Based on Prompt Degradation Learning",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2024.3519532",
+    "techniques": [
+      "Specialized workload",
+      "Reconfigurability",
+      "Training & adaptation"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Li",
+    "displayAuthors": "Li, Jixuan; Li, Ke; Un, Ka-Fai; Yu, Wei-Han; Martins, Rui P.; et al",
+    "label": "800-MHz 8.17-TOPS/W 0.63-TOPS/mm2 Memory-Utilization-Aware CNN…",
+    "title": "An 800-MHz 8.17-TOPS/W 0.63-TOPS/mm2 Memory-Utilization-Aware CNN Accelerator Featuring a Memory Stationary Dataflow",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3532544",
+    "techniques": [
+      "Dataflow & reuse",
+      "Memory & locality",
+      "Precision & quantization"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Wang",
+    "displayAuthors": "Wang, Huizheng; Wang, Hongbin; Yue, Zhiheng; Liu, Jingyao; Wei, Taiquan; et al",
+    "label": "BETA",
+    "title": "BETA: A Bit-Grained Transformer Attention Accelerator With Efficient Early Termination",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS II-EXPRESS BRIEFS",
+    "doi": "10.1109/TCSII.2025.3596228",
+    "techniques": [
+      "Specialized workload",
+      "Sparsity & skipping",
+      "Precision & quantization"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Lee",
+    "displayAuthors": "Lee, Sunwoo; Kim, Beomseok; Park, Jeongwoo; Jeon, Dongsuk",
+    "label": "CLAT",
+    "title": "CLAT: A Clustering-Based Attention Transformer Accelerator for Low-Latency Text Generation in LLMs",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2025.3576232",
+    "techniques": [
+      "Specialized workload",
+      "Compression & factorization",
+      "Precision & quantization"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Wang",
+    "displayAuthors": "Wang, Huizheng; Wang, Zichuan; Yue, Zhiheng; Long, Yousheng; Wei, Taiquan; et al",
+    "label": "EMCBP",
+    "title": "EMCBP: A Memory-Compute Efficient LLM Inference Accelerator Leveraging Bit-Slice-enabled Sparsity and Repetitiveness",
+    "venue": "58TH IEEE/ACM INTERNATIONAL SYMPOSIUM ON MICROARCHITECTURE, MICRO2025",
+    "doi": "10.1145/3725843.3756037",
+    "techniques": [
+      "Specialized workload",
+      "Precision & quantization",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Moradifirouzabadi",
+    "displayAuthors": "Moradifirouzabadi, Ashkan; Kang, Mingu",
+    "label": "End-to-End Acceleration of Generative Models…",
+    "title": "End-to-End Acceleration of Generative Models With Runtime Regularized KV Cache Management",
+    "venue": "IEEE JOURNAL ON EMERGING AND SELECTED TOPICS IN CIRCUITS AND SYSTEMS",
+    "doi": "10.1109/JETCAS.2025.3568716",
+    "techniques": [
+      "Specialized workload",
+      "Compression & factorization",
+      "Memory & locality"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Kim",
+    "displayAuthors": "Kim, Sangjin; Choi, Yuseon; Oh, Jungjun; Kim, Byeongcheol; Yoo, Hoi-Jun",
+    "label": "LightRot",
+    "title": "LightRot: A Light-Weighted Rotation Scheme and Architecture for Accurate Low-Bit Large Language Model Inference",
+    "venue": "IEEE JOURNAL ON EMERGING AND SELECTED TOPICS IN CIRCUITS AND SYSTEMS",
+    "doi": "10.1109/JETCAS.2025.3558300",
+    "techniques": [
+      "Specialized workload",
+      "Precision & quantization",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Sinigaglia",
+    "displayAuthors": "Sinigaglia, Mattia; Kiamarzi, Amirhossein; Bertuletti, Marco; Ghionda, Luigi; Orlandi, Mattia; et al",
+    "label": "Maestro",
+    "title": "Maestro: A 302 GFLOPS/W and 19.8GFLOPS RISC-V Vector-Tensor Architecture for Wearable Ultrasound Edge Computing",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2025.3580939",
+    "techniques": [
+      "Specialized workload",
+      "Scale & parallelism",
+      "Precision & quantization"
+    ]
+  },
+  {
+    "year": 2025,
+    "firstAuthor": "Lin",
+    "displayAuthors": "Lin, Kai-Ping; Liu, Jia-Han; Liao, Hong-Chuan; Wu, Jyun-Yi; Wu, Tong; et al",
+    "label": "VISTA",
+    "title": "VISTA: A Memory-Efficient CNN Processor for Video and Image Spatial/Temporal Interpolation Acceleration",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3547982",
+    "techniques": [
+      "Specialized workload",
+      "Memory & locality",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Heo",
+    "displayAuthors": "Heo, Jaehoon; Putra, Adiwena; Yune, Sungwoong; Yoon, Jieon; Lee, Hangyeol; et al",
+    "label": "57.3-fps 12.8 TFLOPS/W Text-to-Motion Processor…",
+    "title": "A 57.3-fps 12.8 TFLOPS/W Text-to-Motion Processor With Inter-Iteration Output Sparsity and Inter-Frame Joint Similarity",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3631087",
+    "techniques": [
+      "Sparsity & skipping",
+      "Specialized workload",
+      "HW/SW co-design"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Fu",
+    "displayAuthors": "Fu, Zongpei; Lin, Kaixiang; Zhao, Xiaojin; Ge, Lei; Ye, Wenbin",
+    "label": "95.3% 12-Class, 108-nJ/Inference Keyword Spotting…",
+    "title": "A 95.3% 12-Class, 108-nJ/Inference Keyword Spotting Chip With Hybrid FFT-BFNet Architecture and Exponent-Aware Nonuniform Quantization in 65-nm CMOS",
+    "venue": "IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS",
+    "doi": "10.1109/TVLSI.2025.3632791",
+    "techniques": [
+      "Precision & quantization",
+      "Specialized workload",
+      "Dataflow & reuse"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Qian",
+    "displayAuthors": "Qian, Junyi; Lu, Yuncheng; Qian, Zhangrui; Deng, Lishuo; Yan, Zhihao; et al",
+    "label": "BEV Perception Transformer Accelerator With…",
+    "title": "A BEV Perception Transformer Accelerator With Saliency-Driven Image/Point Cloud Fusion and Phase-Linked Dataflow in 28 nm CMOS",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2026.3691770",
+    "techniques": [
+      "Specialized workload",
+      "Dataflow & reuse",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Mun",
+    "displayAuthors": "Mun, HanGyeol; Meng, Jian; Hu, Xiaofeng; Liao, Yuan; Chen, Chun-Ting; et al",
+    "label": "ASAP",
+    "title": "ASAP: A 28-nm Transformer Training Accelerator With Alternating Sparsity and Asymmetrical Microscaling Precision",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2026.3693653",
+    "techniques": [
+      "Precision & quantization",
+      "Training & adaptation",
+      "Sparsity & skipping"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Ding",
+    "displayAuthors": "Ding, Yu-Chun; Chang, Chia-Yu; Tsai, Hui-Yun; Lin, Chun-Yeh; Tu, Hao-Jiun; et al",
+    "label": "Energy-Efficient CNN Processor Supporting Bi-Directional…",
+    "title": "An Energy-Efficient CNN Processor Supporting Bi-Directional FPN for Small-Object Detection on High-Resolution Videos in 16-nm FinFET",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3628249",
+    "techniques": [
+      "Specialized workload",
+      "Memory & locality",
+      "Dataflow & reuse"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Tang",
+    "displayAuthors": "Tang, Chen; Lin, Xinyuan; Huang, Zongle; Sun, Wenyu; Jia, Hongyang; et al",
+    "label": "BVDT",
+    "title": "BVDT: A 28-nm LUT-Assisted Transformer Accelerator With Basis-Vector Compression and Decomposed Computing",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2026.3697149",
+    "techniques": [
+      "Specialized workload",
+      "Compression & factorization",
+      "Dataflow & reuse"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Guo",
+    "displayAuthors": "Guo, Zetao; Wang, Yifan; Sun, Wendi; Ruan, Jiaheng; Han, Yukang; et al",
+    "label": "Model-Hardware Co-Design of Depthwise Separable…",
+    "title": "Model-Hardware Co-Design of Depthwise Separable Convolution With Interlayer Pipelining for Stereo Matching",
+    "venue": "IEEE TRANSACTIONS ON VERY LARGE SCALE INTEGRATION (VLSI) SYSTEMS",
+    "doi": "10.1109/TVLSI.2026.3678459",
+    "techniques": [
+      "Specialized workload",
+      "Memory & locality",
+      "HW/SW co-design"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Shi",
+    "displayAuthors": "Shi, Man; Jain, Vikram; Jiang, Weijie; Fang, Chao; Joseph, Antony; et al",
+    "label": "SparseCol",
+    "title": "SparseCol: A 1320 BTOPS/W Precision-Scalable NPU Exploiting Training-Free Structured Bit-Level Sparsity and Dynamic Dataflow",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3636451",
+    "techniques": [
+      "Sparsity & skipping",
+      "Precision & quantization",
+      "Dataflow & reuse"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Moon",
+    "displayAuthors": "Moon, Seunghyun; Li, Mao; Chen, Gregory K.; Knag, Phil C.; K. Krishnarmurthy, Ram; et al",
+    "label": "T-REX",
+    "title": "T-REX: Hardware-Software Co-Optimized Transformer Accelerator With Reduced External Memory Access and Enhanced Hardware Utilization",
+    "venue": "IEEE JOURNAL OF SOLID-STATE CIRCUITS",
+    "doi": "10.1109/JSSC.2025.3603187",
+    "techniques": [
+      "Specialized workload",
+      "HW/SW co-design",
+      "Memory & locality"
+    ]
+  },
+  {
+    "year": 2026,
+    "firstAuthor": "Xia",
+    "displayAuthors": "Xia, Zihan; Kang, Mingu",
+    "label": "TRIM",
+    "title": "TRIM: Acceleration of Multiplication-Less Neural Networks via Versatile Sparsities",
+    "venue": "IEEE TRANSACTIONS ON CIRCUITS AND SYSTEMS I-REGULAR PAPERS",
+    "doi": "10.1109/TCSI.2025.3602365",
+    "techniques": [
+      "Sparsity & skipping",
+      "Reconfigurability",
+      "HW/SW co-design"
     ]
   }
 ];
